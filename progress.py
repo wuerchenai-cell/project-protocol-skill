@@ -268,7 +268,16 @@ AGENTS = COMPLETION_CONTENT  # backwards-compatible alias
 
 FILES = {
     "00_定义/CHARTER.md": "# 项目章程\n\n- 目标：\n- 范围：\n- 约束：\n- 自有目录登记：\n\n> 人写，只增不改；每次修改带日期。语言/构建必需的根文件与标准目录无需登记。\n",
-    "00_定义/RULES.md": "# 行为准则\n\n> 人对 agent 的工作作风要求原文，只增不改，每条带日期。\n\n- [YYYY-MM-DD] \n",
+    "00_定义/RULES.md": (
+        "# 行为准则\n\n## 协议默认约定\n\n"
+        "- 开工或接手时，先弄清谁要用结果做什么。从实际用途推导必要条件，区分明确要求和样例中碰巧成立的细节。"
+        "优先核实一旦判断错就会改变做法的假设。\n"
+        "- 若按原计划做完仍达不到目标，在授权内调整做法。检查哪些相关环节依赖同一假设，选择足以解决问题的改动。"
+        "若不同解释会改变目标、交付或代价，且现有材料无法判定，再请用户取舍。\n"
+        "- 交付前按实际用途核验。对关键判断，自己挑一个用户未点名、可能推翻结论的正常场景或证据来试，"
+        "简述观察结果和仍影响使用的未知项。简单任务直接核对成果即可。\n\n"
+        "## 项目补充\n\n> 在此保留用户对本项目的工作作风要求原文，只增不改，每条带日期。\n\n- [YYYY-MM-DD] \n"
+    ),
     "00_定义/READER.md": (
         "# 读者画像\n\n> 用对方听得懂的话汇报。每条附「确认日期」，每 1–2 个月复核。\n\n"
         "## 已知\n\n- （确认日期：）\n\n## 未知\n\n- （确认日期：）\n\n## 待确认\n\n- （确认日期：）\n"
@@ -1552,7 +1561,7 @@ def cmd_handoff(args):
                    "1. 读 `06_记忆/L1_STATE.md` 全文（唯一权威；本卡片由脚本按快照方式生成，不是事实源）。",
                    "2. 跑 `progress.py resume`（打印本卡片 + L0 末尾 "
                    + str(args.tail_lines) + " 行 + 已否决清单）。",
-                   "3. 按 L1「下一步」执行；动手前先 `progress.py check --strict \"关键词\"` 防重复劳动。",
+                   "3. 读项目 00_定义/RULES.md 和 00_定义/READER.md，结合用户当前用途核对 L1「下一步」；动手前先 `progress.py check --strict \"关键词\"` 防重复劳动。",
                    "4. 会话结束或换 agent 前，再跑 `progress.py handoff`，得到下一份快照。",
                    ]
     text = "\n".join(lines_body) + "\n"
@@ -1642,7 +1651,8 @@ def cmd_resume(args):
     out = []
     out.append("RESUME | project-protocol v%s / 模板 v%s" % (VERSION, TEMPLATE_VERSION))
     out.append("")
-    out.append("读入清单（按顺序读，这就是一次冷启动的全部输入）：")
+    out.append("开工先读 00_定义/RULES.md 和 00_定义/READER.md。若交接计划的假设与当前用途不符，在授权内调整并按约定更新状态。交付前用实际场景或证据核验。")
+    out.append("读入清单（本次恢复的项目状态）：")
     out.append("  1. 06_记忆/L1_STATE.md（权威，%d 行 / %d 字节）" % (len(l1_lines), l1_bytes))
     if card_text is not None:
         out.append("  2. %s（交接快照，%d 行 / %d 字节）"

@@ -38,8 +38,9 @@ jobs:
       - name: init scratch dirs (outside the checkout)
         shell: bash
         run: |
-          echo "PP_WORK=${RUNNER_TEMP}/pp-work" >> "$GITHUB_ENV"
+          PP_WORK="${RUNNER_TEMP}/pp-work"
           mkdir -p "$PP_WORK"
+          echo "PP_WORK=$PP_WORK" >> "$GITHUB_ENV"
 
       - name: Show interpreter + platform
         shell: bash

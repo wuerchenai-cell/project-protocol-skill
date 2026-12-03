@@ -10,6 +10,7 @@ AI-agnostic 的项目交接协议 skill（**v1.1.0，模板 v1.8.0**）。给 AI
 - **L0_LOG.md**：只追加的流水账（DONE/DECIDED/REJECTED/BLOCKED/WIP 五态；想法条目另用 PROPOSED/ADOPTED/REJECTED），失败决策永久可查、不重复尝试
 - **L1_STATE.md**：当前状态唯一权威，冷启动先读它全文 + L0 末尾 30 行
 - **v1.1.0 新增交接能力**：`handoff` 生成一页交接快照 + `resume` 冷启动，让同一项目可被不同 agent 接手而不重复劳动
+- **按实际用途验收**。新项目的 `00_定义/RULES.md` 要求 agent 区分用户的目标和举例，主动核实可能改变做法的假设。接手时对照当前用途核对计划，交付前用真实场景或证据检验关键结论。
 
 ## 核心文件
 
@@ -37,7 +38,7 @@ python progress.py add --root ./my-project \
   --path "04_成果/T01/交付" \
   --next "开始接口测试"
 
-# 冷启动/接手
+# 冷启动/接手时先读项目的 00_定义/RULES.md 和 00_定义/READER.md
 python progress.py tail --root ./my-project --lines 30
 python progress.py check --root ./my-project "基础架构" --strict
 
@@ -50,8 +51,8 @@ python progress.py resume --root ./my-project --lines 30     # 接班时一次�
 
 - **v1.1.0（模板 v1.8.0）**：在 v1.0.4 基础上增补 `handoff` / `resume` 交接能力。
 - 回归测试全过：base 24 + v103 29 + v104 22 + v110 12 + v111 24 = **111 项**，另加独立验收 12 项（合计 123）。
-- 进度工具 sha256：`13DC2A56C9A34DB76AD32F2F23437CD30F89240A751C8476003571BEEC28193E`。
-- 已知边界：`init` 仅限空目录（对非空老项目拒绝，属设计约束而非缺陷）；老项目需走"手工模式"（照目录契约手工建骨架，脚本层禁用属预期）。
+- 当前 `progress.py` 的 SHA-256 为 `7A8DD3F5E4D80766B6EA1F7D5420C9093492DFC0193A95610E7917EB0ACEC90B`。
+- 新建项目时，在不存在或为空的目录运行 `init`。已按协议初始化的项目直接运行 `resume`；新版接手提示会引导 agent 核对当前目标，原有项目规则继续有效。
 
 ## License
 
