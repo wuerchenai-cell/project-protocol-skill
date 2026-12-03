@@ -81,11 +81,13 @@ jobs:
             echo "ERROR: scratch dirs present in working tree:"; echo "$pre"; exit 1
           fi
 
+      # Use UTF-8 for the test reporters' Chinese output on hosted Windows.
+      # Keeping this on the parent command preserves the child CLI's normal environment.
       # ---- base: locking / concurrency (10 rounds) ----
       - name: base regression
         shell: bash
         run: >
-          python regression_tests.py
+          python -X utf8 regression_tests.py
           --script progress.py
           --out "$PP_WORK/regression-base-result.json"
           --workdir "$PP_WORK/base"
@@ -95,7 +97,7 @@ jobs:
       - name: v103 regression
         shell: bash
         run: >
-          python regression_tests_v103.py
+          python -X utf8 regression_tests_v103.py
           --script progress.py
           --out "$PP_WORK/regression-v103-result.json"
           --workdir "$PP_WORK/v103"
@@ -104,7 +106,7 @@ jobs:
       - name: v104 regression
         shell: bash
         run: >
-          python regression_tests_v104.py
+          python -X utf8 regression_tests_v104.py
           --script progress.py
           --out "$PP_WORK/regression-v104-result.json"
           --workdir "$PP_WORK/v104"
@@ -113,7 +115,7 @@ jobs:
       - name: v110 regression
         shell: bash
         run: >
-          python regression_tests_v110.py
+          python -X utf8 regression_tests_v110.py
           --script progress.py
           --out "$PP_WORK/regression-v110-result.json"
           --workdir "$PP_WORK/v110"
@@ -122,7 +124,7 @@ jobs:
       - name: v111 regression
         shell: bash
         run: >
-          python regression_tests_v111.py
+          python -X utf8 regression_tests_v111.py
           --script progress.py
           --out "$PP_WORK/regression-v111-result.json"
           --workdir "$PP_WORK/v111"
@@ -133,7 +135,7 @@ jobs:
         env:
           PP_RESULTS: ${{ runner.temp }}/pp-work/independent-results-v104.json
           PP_FIXTURES: ${{ runner.temp }}/pp-work/fixtures
-        run: python independent_acceptance_v104.py
+        run: python -X utf8 independent_acceptance_v104.py
 
       - name: publish results
         if: always()
